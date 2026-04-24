@@ -13,5 +13,6 @@ runs:
       with:
         creds: ${{ inputs.azure-credentials }}
     - name: Setup kubectl
+      shell: bash
       run: |
         az aks get-credentials --resource-group java-app-RG --name java-app-aks-cluster
