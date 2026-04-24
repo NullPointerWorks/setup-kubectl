@@ -5,6 +5,12 @@ inputs:
   azure-credentials:
     description: "Name of the Azure credentials"
     required: true
+  resource-group:
+    description: "Name of the resource group"
+    required: true
+  cluster-name:
+    description: "Name of the AKS cluster"
+    required: true
 runs:
   using: "composite"
   steps:
@@ -15,4 +21,4 @@ runs:
     - name: Setup kubectl
       shell: bash
       run: |
-        az aks get-credentials --resource-group java-app-RG --name java-app-aks-cluster
+        az aks get-credentials --resource-group ${{ inputs.resource-group }} --name ${{ inputs.cluster-name }}
