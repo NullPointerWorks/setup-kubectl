@@ -1,0 +1,20 @@
+#az aks get-credentials --resource-group java-app-RG --name java-app-aks-cluster
+name: Login to azure and setup kubectl
+description: "This action will sign in to azure and setup kubectl for the specified cluster using aks get-credentials "
+inputs:
+  azure-credentials:
+    description: "Name of the Azure credentials"
+    required: true
+runs:
+  using: "composite"
+  steps:
+    - name: install azure cli
+      run: |
+        curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+    - name: Login to azure
+      uses: azure/login@v3
+      with:
+        creds: ${{ inputs.azure-credentials }}
+    - name: Setup kubectl
+      run: |
+        az aks get-credentials --resource-group java-app-RG --name java-app-aks-cluster
